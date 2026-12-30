@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>你是哪种历史打工人？</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+            background: #f4f1ea;
+            color: #2b2b2b;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            padding: 24px 16px 48px;
+        }
+
+        .wrap {
+            width: 100%;
+            max-width: 560px;
+        }
+
+        .card {
+            background: #fffdf8;
+            border: 1px solid #e6dfd2;
+            border-radius: 16px;
+            padding: 28px 24px;
+            box-shadow: 0 6px 24px rgba(80,60,30,.06);
+        }
+
+        h1 {
+            font-size: 24px;
+            line-height: 1.35;
+            letter-spacing: .5px;
+        }
+
+        .sub {
+            margin-top: 10px;
+            font-size: 14px;
+            color: #7a7265;
+            line-height: 1.7;
+        }
+
+        .progress-bar {
+            height: 6px;
+            background: #ece6da;
+            border-radius: 99px;
+            margin: 22px 0 8px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: #c8a96a;
+            transition: width .25s ease;
+        }
+
+        .progress-text {
+            font-size: 12px;
+            color: #9a9182;
+            text-align: right;
+        }
+
+        .question {
+            margin-top: 22px;
+            font-size: 18px;
+            font-weight: 600;
+            line-height: 1.55;
+        }
+
+        .options {
+            margin-top: 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .option {
+            text-align: left;
+            background: #fff;
+            border: 1.5px solid #e6dfd2;
+            border-radius: 12px;
+            padding: 14px 16px;
+            font-size: 15px;
+            line-height: 1.5;
+            color: #2b2b2b;
+            cursor: pointer;
+            transition: all .15s ease;
+            font-family: inherit;
+        }
+
+            .option:hover {
+                border-color: #c8a96a;
+                background: #faf6ee;
+            }
+
+            .option:active {
+                transform: scale(.99);
+            }
+
+            .option.selected {
+                border-color: #c8a96a;
+                background: #f7f0e0;
+            }
+
+        .result-tag {
+            display: inline-block;
+            background: #2b2b2b;
+            color: #fffdf8;
+            font-size: 12px;
+            padding: 5px 12px;
+            border-radius: 99px;
+            letter-spacing: 1px;
+        }
+
+        .result-title {
+            margin-top: 16px;
+            font-size: 28px;
+            font-weight: 800;
+            line-height: 1.3;
+        }
+
+        .result-quote {
+            margin-top: 14px;
+            font-size: 17px;
+            line-height: 1.65;
+            color: #3a3a3a;
+            padding-left: 14px;
+            border-left: 3px solid #c8a96a;
+        }
+
+        .section-label {
+            margin-top: 24px;
+            font-size: 13px;
+            color: #9a9182;
+            letter-spacing: 1px;
+        }
+
+        .symptoms {
+            margin-top: 10px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .symptom {
+            background: #f0e9da;
+            border-radius: 8px;
+            padding: 7px 12px;
+            font-size: 14px;
+            color: #5a5245;
+        }
+
+        .desc {
+            margin-top: 18px;
+            font-size: 15px;
+            line-height: 1.8;
+            color: #4a463f;
+        }
+
+        .divider {
+            height: 1px;
+            background: #ece6da;
+            margin: 24px 0;
+        }
+
+        .pair-box {
+            background: #f7f3ea;
+            border-radius: 12px;
+            padding: 16px;
+        }
+
+            .pair-box h3 {
+                font-size: 15px;
+                margin-bottom: 8px;
+            }
+
+            .pair-box p {
+                font-size: 14px;
+                line-height: 1.7;
+                color: #6b6458;
+            }
+
+        .btn {
+            display: block;
+            width: 100%;
+            margin-top: 14px;
+            padding: 14px;
+            border-radius: 12px;
+            border: none;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: inherit;
+            transition: all .15s ease;
+        }
+
+        .btn-primary {
+            background: #2b2b2b;
+            color: #fffdf8;
+        }
+
+            .btn-primary:hover {
+                background: #3d3d3d;
+            }
+
+        .btn-ghost {
+            background: transparent;
+            color: #7a7265;
+            border: 1.5px solid #e6dfd2;
+        }
+
+            .btn-ghost:hover {
+                border-color: #c8a96a;
+                color: #5a5245;
+            }
+
+        .hidden {
+            display: none;
+        }
+
+        @media (max-width: 420px) {
+            .card {
+                padding: 22px 18px;
+            }
+
+            .result-title {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="wrap">
+        <div id="startScreen" class="card">
+            <h1>你是哪种<br>历史打工人？</h1>
+            <p class="sub">20 道职场生存题，测出你骨子里是哪位历史人物。<br>不是测你多优秀，是测你多能撑。</p>
+            <button class="btn btn-primary" onclick="startQuiz()">开始测试</button>
+            <p class="sub" style="margin-top:16px;font-size:12px;">纯娱乐，不构成任何职场建议。</p>
+        </div>
+
+        <div id="quizScreen" class="card hidden">
+            <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+            <div class="progress-text" id="progressText">1 / 20</div>
+            <div class="question" id="questionText"></div>
+            <div class="options" id="optionsBox"></div>
+        </div>
+
+        <div id="resultScreen" class="card hidden">
+            <span class="result-tag" id="resultTag">历史打工人</span>
+            <div class="result-title" id="resultTitle"></div>
+            <div class="result-quote" id="resultQuote"></div>
+            <div class="section-label">职场症状</div>
+            <div class="symptoms" id="symptomsBox"></div>
+            <div class="desc" id="resultDesc"></div>
+            <div class="divider"></div>
+            <div class="pair-box">
+                <h3>测测你的同事是谁</h3>
+                <p id="pairText"></p>
+            </div>
+            <button class="btn btn-primary" onclick="copyResult()">复制结果文案</button>
+            <button class="btn btn-ghost" onclick="restart()">再测一次</button>
+        </div>
+    </div>
+
+    <script>
+        const RESULTS = {
+        zhuge: { name:"诸葛亮型", tag:"永远在救火的项目经理", quote:"你不是卷，你是觉得这事离了你真不行。", symptoms:["事必躬亲","不敢放手","深夜写复盘"], desc:"你像那种团队里最后关灯的人。别人交 60 分你觉得能看，但你不放心，于是自己改到 90 分。你的能力是真的，你的疲惫也是真的。问题是：你把“负责”理解成了“全部我来”。", pair:"你最容易和「陶渊明型」互相不理解：你觉得他撂挑子，他觉得你自找的。" },
+        tao: { name:"陶渊明型", tag:"裸辞成功但经济焦虑的前同事", quote:"你不是不想干，你是不想这么干。", symptoms:["精神离职","向往田园","钱包紧张"], desc:"你对工作的忍耐阈值比大多数人低，不是因为懒，是因为你太清楚自己不想变成什么样。你走得干脆，但走完之后也会算房租。你的矛盾是：自由是真的，焦虑也是真的。", pair:"你最容易和「诸葛亮型」互相不理解：他觉得你不负责任，你觉得他没必要。" },
+        zeng: { name:"曾国藩型", tag:"靠复盘硬撑的中层", quote:"你不是卷，你只是不敢停。", symptoms:["每日自省","不敢出错","硬撑型稳定"], desc:"你不是天赋型选手，你是那种靠笨功夫一点点磨出来的人。你习惯写总结、做复盘、给自己打分。你撑住了很多事，但很少有人问你撑得累不累。你的稳定，是用自我消耗换的。", pair:"你最容易和「司马懿型」互相欣赏：你们都不声不响，但都活得久。" },
+        sima: { name:"司马懿型", tag:"熬死所有人的耐心型选手", quote:"你不争，你只是等。", symptoms:["情绪稳定","长期主义","记仇但不吭声"], desc:"你很少在当下爆发，你更擅长把时间变成盟友。别人急的时候你在看，别人走的时候你在等。你的优势是稳，风险是憋太久。你不是没有情绪，你只是把情绪存起来了。", pair:"你最容易和「曾国藩型」互相欣赏：你们都不声不响，但都活得久。" },
+        liubang: { name:"刘邦型", tag:"不会干活但很会攒局的项目负责人", quote:"你不是最专业的，但你知道该找谁。", symptoms:["擅长攒局","脸皮厚","关键时刻不掉链子"], desc:"你单看哪项都不顶尖，但你能把对的人凑到一起。你不太在意面子，也不太纠结细节。你的核心能力是：别人愿意跟你干。你的风险是：太依赖人，人走了局就散。", pair:"你最容易和「项羽型」互相看不顺眼：你觉得他太要面子，他觉得你太不讲究。" },
+        xiangyu: { name:"项羽型", tag:"能力极强但不愿低头的业务骨干", quote:"你不是输在能力，你是输在不肯拐弯。", symptoms:["业务能打","自尊心强","不屑解释"], desc:"你是那种靠实力说话的人，讨厌弯弯绕绕，也不屑于讨好。你赢的时候很漂亮，但一旦局面复杂，你容易选择硬扛而不是迂回。你的骄傲是你的燃料，也是你的天花板。", pair:"你最容易和「刘邦型」互相看不顺眼：你觉得他太不讲究，他觉得你太要面子。" },
+        liubei: { name:"刘备型", tag:"靠人缘和韧性活下来的创业者", quote:"你不是最强，但你是最能扛的。", symptoms:["情绪感染力强","屡败屡战","擅长示弱"], desc:"你走得不快，但你没停过。你擅长让别人觉得“跟着你踏实”，哪怕你自己心里也没底。你的韧性是真的，你的疲惫也是真的。你最大的消耗是：总在照顾别人的情绪。", pair:"你最容易和「曹操型」互相需要又互相提防：一个靠人心，一个靠效率。" },
+        caocao: { name:"曹操型", tag:"结果导向的强势管理者", quote:"你不是冷血，你只是算得清。", symptoms:["目标感强","用人不疑","争议体质"], desc:"你做事看结果，不太在意过程好不好看。你能在混乱里快速做决定，也敢承担决定的代价。你的效率很高，但身边的人有时候会怕你。你的问题是：太习惯自己扛判断。", pair:"你最容易和「刘备型」互相需要又互相提防：一个靠人心，一个靠效率。" },
+        zhangliang: { name:"张良型", tag:"功成身退的聪明顾问", quote:"你不是不参与，你是知道什么时候该退。", symptoms:["看得清局势","点到为止","不爱背锅"], desc:"你擅长在关键节点给一句建议，但不爱长期陷在事务里。你懂得什么时候该说话，什么时候该消失。你的聪明在于边界感。你的风险是：别人觉得你不够投入。", pair:"你最容易和「萧何型」互补：一个出主意，一个兜底。" },
+        xiaohe: { name:"萧何型", tag:"默默兜底的后台型选手", quote:"你不是没存在感，你是让系统能转起来的那个人。", symptoms:["流程控","细节扎实","不爱邀功"], desc:"你做的事不显眼，但少了你整个团队会乱。你习惯把杂事理顺，把漏洞补上，然后继续低调。你的价值经常被低估，因为你太稳定了。你的问题是：太容易被当成理所当然。", pair:"你最容易和「张良型」互补：一个出主意，一个兜底。" },
+        wu: { name:"武则天型", tag:"目标明确、不解释的上升型选手", quote:"你不是野心大，你是不想再被安排。", symptoms:["目标清晰","抗压极强","不惧争议"], desc:"你很清楚自己要什么，也愿意为此付出代价。你不太需要别人的认可，你更需要掌控感。你走得快，但也容易孤独。你的强大是真的，你的紧绷也是真的。", pair:"你最容易和「李煜型」形成反差：一个向上冲，一个向内退。" },
+        liyu: { name:"李煜型", tag:"敏感细腻但不太适合权力场的人", quote:"你不是能力不行，你是心思太细。", symptoms:["感受力强","情绪内耗","不适合硬碰硬"], desc:"你对氛围和情绪很敏感，能察觉到别人忽略的东西。你适合创作、表达、共情，但不适合天天硬碰硬。你的内耗来自：太容易把别人的情绪算到自己头上。", pair:"你最容易和「武则天型」形成反差：一个向上冲，一个向内退。" },
+        anlushan: { name:"安禄山型", tag:"表面憨厚实际在算账的潜伏型选手", quote:"你不是没脾气，你只是先记着。", symptoms:["表面随和","心里有账","爆发突然"], desc:"你平时看起来好说话，其实心里有一套自己的账本。你不轻易翻脸，但一旦翻，就是大事。你的优势是能忍，风险是忍太久之后容易走极端。", pair:"你最容易和「杨国忠型」互相消耗：一个在算，一个在显。" },
+        yang: { name:"杨国忠型", tag:"靠关系上位但不太服众的管理者", quote:"你不是没能力，你是太容易被当成靶子。", symptoms:["资源整合强","争议不断","不太服众"], desc:"你擅长调动资源、搞定关系，但不太擅长让下面的人真心服你。你的位置往往比你的口碑高。你的风险是：一旦靠山不稳，局面会很难看。", pair:"你最容易和「安禄山型」互相消耗：一个在算，一个在显。" },
+        da: { name:"打工人本人工型", tag:"没有历史原型，只有今天的你", quote:"你不是像谁，你就是你自己。", symptoms:["上班如上坟","下班才活过来","周末太短"], desc:"你的结果没有对应任何具体历史人物，因为你的状态太普遍了：既不特别想卷，也没彻底躺平，每天在“再撑一下”和“要不算了”之间反复横跳。这不是失败，这是大多数人的日常。", pair:"你最容易和任何一个「历史打工人型」共鸣：大家只是撑法不同。" }
+        };
+
+        const QUESTIONS = [
+        { q:"早上闹钟响了三遍，你通常？", o:[ {t:"第三遍之前就起了，怕迟到",w:{burn:3,control:2,escape:0,loyalty:3}}, {t:"拖到最后一刻，但没迟到",w:{burn:2,control:0,escape:2,loyalty:1}}, {t:"关掉继续睡，迟到就迟到",w:{burn:1,control:0,escape:4,loyalty:0}}, {t:"早就醒了，躺着不想起",w:{burn:3,control:1,escape:2,loyalty:2}} ]},
+        { q:"群里有人 @ 你问一个你也不确定的事，你会？", o:[ {t:"先查清楚再回，怕说错",w:{burn:3,control:3,escape:0,loyalty:3}}, {t:"先回“我看看”，然后拖着",w:{burn:2,control:1,escape:2,loyalty:1}}, {t:"直接说“这个我不太清楚”",w:{burn:1,control:0,escape:3,loyalty:1}}, {t:"把问题转给更合适的人",w:{burn:1,control:1,escape:2,loyalty:0}} ]},
+        { q:"项目出了岔子，你的第一反应？", o:[ {t:"先想怎么补，别让人看出来",w:{burn:3,control:3,escape:0,loyalty:3}}, {t:"先追责，谁的问题",w:{burn:2,control:4,escape:0,loyalty:1}}, {t:"先看这事跟我有没有关系",w:{burn:1,control:1,escape:3,loyalty:0}}, {t:"先安抚人，再想办法",w:{burn:2,control:1,escape:1,loyalty:3}} ]},
+        { q:"你更接近哪种加班状态？", o:[ {t:"经常加，但觉得没办法",w:{burn:4,control:1,escape:1,loyalty:3}}, {t:"加，但我在主导节奏",w:{burn:2,control:4,escape:0,loyalty:2}}, {t:"能不加就不加",w:{burn:1,control:0,escape:3,loyalty:1}}, {t:"看心情，看人",w:{burn:2,control:1,escape:2,loyalty:1}} ]},
+        { q:"同事把活推给你，你通常？", o:[ {t:"接了，但心里不舒服",w:{burn:3,control:1,escape:1,loyalty:3}}, {t:"接，但会让他知道代价",w:{burn:2,control:3,escape:0,loyalty:1}}, {t:"直接拒绝",w:{burn:1,control:1,escape:3,loyalty:0}}, {t:"看情况，能推就推",w:{burn:1,control:1,escape:2,loyalty:1}} ]},
+        { q:"你对“稳定”的态度是？", o:[ {t:"稳定最重要，不敢乱动",w:{burn:3,control:1,escape:0,loyalty:4}}, {t:"稳定是基础，但我要掌控",w:{burn:2,control:4,escape:0,loyalty:2}}, {t:"稳定让我窒息",w:{burn:1,control:0,escape:4,loyalty:0}}, {t:"嘴上想要，身体不动",w:{burn:2,control:1,escape:2,loyalty:2}} ]},
+        { q:"开会时你更像？", o:[ {t:"做记录、兜底、最后总结",w:{burn:3,control:2,escape:0,loyalty:4}}, {t:"主导节奏、拍板",w:{burn:2,control:4,escape:0,loyalty:1}}, {t:"安静坐着，尽量不发言",w:{burn:2,control:0,escape:3,loyalty:1}}, {t:"看谁在说，再决定站哪边",w:{burn:1,control:2,escape:2,loyalty:0}} ]},
+        { q:"周末你通常？", o:[ {t:"补觉，但脑子里还在想工作",w:{burn:4,control:1,escape:0,loyalty:3}}, {t:"安排得满满当当，不想浪费",w:{burn:1,control:3,escape:1,loyalty:1}}, {t:"彻底消失，谁找都不回",w:{burn:2,control:0,escape:4,loyalty:0}}, {t:"想干点自己的事，但总被打断",w:{burn:3,control:1,escape:2,loyalty:2}} ]},
+        { q:"被领导当众批评，你会？", o:[ {t:"表面接受，回去反复想",w:{burn:4,control:1,escape:1,loyalty:3}}, {t:"当场解释清楚",w:{burn:1,control:3,escape:1,loyalty:1}}, {t:"心里已经开始看新机会",w:{burn:2,control:0,escape:4,loyalty:0}}, {t:"无所谓，反正不是第一次",w:{burn:2,control:1,escape:3,loyalty:1}} ]},
+        { q:"你更怕哪种情况？", o:[ {t:"事情失控，没人兜底",w:{burn:2,control:4,escape:0,loyalty:3}}, {t:"被架住，走不了",w:{burn:3,control:1,escape:3,loyalty:2}}, {t:"被所有人忽视",w:{burn:1,control:2,escape:1,loyalty:2}}, {t:"一辈子就这样了",w:{burn:2,control:1,escape:4,loyalty:1}} ]},
+        { q:"你对“甩锅”的态度？", o:[ {t:"绝不甩，但会默默记着",w:{burn:3,control:1,escape:1,loyalty:4}}, {t:"该甩就甩，先保自己",w:{burn:1,control:3,escape:2,loyalty:0}}, {t:"不主动甩，但也不接",w:{burn:2,control:1,escape:3,loyalty:1}}, {t:"看对方是谁",w:{burn:1,control:2,escape:2,loyalty:1}} ]},
+        { q:"如果明天不用上班，你会？", o:[ {t:"还是按点醒，不知道干嘛",w:{burn:3,control:2,escape:0,loyalty:3}}, {t:"列个计划，把想做的做了",w:{burn:1,control:3,escape:1,loyalty:1}}, {t:"睡到自然醒，谁也别找我",w:{burn:2,control:0,escape:4,loyalty:0}}, {t:"先爽一天，再说",w:{burn:2,control:1,escape:2,loyalty:1}} ]},
+        { q:"你更容易因为什么内耗？", o:[ {t:"觉得自己做得不够好",w:{burn:4,control:2,escape:0,loyalty:3}}, {t:"觉得别人不配合",w:{burn:2,control:4,escape:0,loyalty:1}}, {t:"觉得这不是我想要的生活",w:{burn:2,control:1,escape:4,loyalty:0}}, {t:"觉得没人懂我",w:{burn:3,control:1,escape:2,loyalty:2}} ]},
+        { q:"面对一个明显不合理的要求，你会？", o:[ {t:"先做，做完再说",w:{burn:3,control:1,escape:0,loyalty:4}}, {t:"当场谈条件",w:{burn:1,control:4,escape:0,loyalty:1}}, {t:"拖，拖到对方忘",w:{burn:2,control:1,escape:3,loyalty:1}}, {t:"表面答应，实际按自己的来",w:{burn:2,control:2,escape:2,loyalty:1}} ]},
+        { q:"你觉得自己在团队里更像？", o:[ {t:"最后兜底的人",w:{burn:3,control:2,escape:0,loyalty:4}}, {t:"定方向的人",w:{burn:2,control:4,escape:0,loyalty:1}}, {t:"随时准备走的人",w:{burn:2,control:0,escape:4,loyalty:0}}, {t:"看情况切换角色的人",w:{burn:1,control:2,escape:2,loyalty:1}} ]},
+        { q:"你多久会认真想一次“要不要辞职”？", o:[ {t:"几乎不想，想了也没用",w:{burn:3,control:1,escape:0,loyalty:4}}, {t:"偶尔想，但会算清楚再决定",w:{burn:2,control:3,escape:1,loyalty:2}}, {t:"经常想，已经在看机会",w:{burn:2,control:0,escape:4,loyalty:0}}, {t:"每天都在想，但每天都没动",w:{burn:4,control:1,escape:2,loyalty:2}} ]},
+        { q:"别人夸你“靠谱”，你心里？", o:[ {t:"有点累，因为靠谱是干出来的",w:{burn:4,control:2,escape:0,loyalty:3}}, {t:"受用，这是我应得的",w:{burn:1,control:3,escape:0,loyalty:2}}, {t:"有点怕，怕被架住",w:{burn:2,control:0,escape:3,loyalty:2}}, {t:"无所谓，随便说说",w:{burn:1,control:1,escape:2,loyalty:1}} ]},
+        { q:"你更认同哪句话？", o:[ {t:"事情总得有人做",w:{burn:3,control:2,escape:0,loyalty:4}}, {t:"要做就做到我说了算",w:{burn:2,control:4,escape:0,loyalty:1}}, {t:"人生不止这一份工",w:{burn:2,control:0,escape:4,loyalty:0}}, {t:"先活着，再说别的",w:{burn:3,control:1,escape:2,loyalty:1}} ]},
+        { q:"如果给你一个机会彻底换赛道，你会？", o:[ {t:"心动，但不敢动",w:{burn:3,control:1,escape:2,loyalty:3}}, {t:"先评估，再决定",w:{burn:1,control:3,escape:1,loyalty:1}}, {t:"立刻走，不回头",w:{burn:1,control:0,escape:4,loyalty:0}}, {t:"看有没有人一起",w:{burn:2,control:1,escape:2,loyalty:2}} ]},
+        { q:"最后一题：你觉得自己现在更像？", o:[ {t:"在撑，但不知道撑到什么时候",w:{burn:4,control:1,escape:2,loyalty:3}}, {t:"在控，尽量让事情按计划走",w:{burn:2,control:4,escape:0,loyalty:2}}, {t:"在等，等一个离开的时机",w:{burn:2,control:0,escape:4,loyalty:1}}, {t:"在看，先看看再说",w:{burn:1,control:1,escape:2,loyalty:1}} ]}
+        ];
+
+        let current = 0;
+        let scores = { burn:0, control:0, escape:0, loyalty:0 };
+        let selected = null;
+        let lastResultKey = null;
+
+        const MAX = { burn:0, control:0, escape:0, loyalty:0 };
+        QUESTIONS.forEach(q => {
+        ["burn","control","escape","loyalty"].forEach(k => {
+        MAX[k] += Math.max(...q.o.map(o => o.w[k] || 0));
+        });
+        });
+
+        function startQuiz() {
+        current = 0;
+        scores = { burn:0, control:0, escape:0, loyalty:0 };
+        selected = null;
+        document.getElementById("startScreen").classList.add("hidden");
+        document.getElementById("resultScreen").classList.add("hidden");
+        document.getElementById("quizScreen").classList.remove("hidden");
+        renderQuestion();
+        }
+
+        function renderQuestion() {
+        const q = QUESTIONS[current];
+        document.getElementById("progressFill").style.width = (current / QUESTIONS.length * 100) + "%";
+        document.getElementById("progressText").textContent = (current + 1) + " / " + QUESTIONS.length;
+        document.getElementById("questionText").textContent = q.q;
+        const box = document.getElementById("optionsBox");
+        box.innerHTML = "";
+        q.o.forEach((opt, i) => {
+        const btn = document.createElement("button");
+        btn.className = "option";
+        btn.textContent = opt.t;
+        btn.onclick = () => selectOption(i, btn);
+        box.appendChild(btn);
+        });
+        }
+
+        function selectOption(i, btn) {
+        if (selected) return;
+        selected = btn;
+        btn.classList.add("selected");
+        const w = QUESTIONS[current].o[i].w;
+        Object.keys(scores).forEach(k => scores[k] += (w[k] || 0));
+        setTimeout(() => {
+        selected = null;
+        current++;
+        if (current < QUESTIONS.length) renderQuestion();
+        else showResult();
+        }, 220);
+        }
+
+        function normalize() {
+        const n = {};
+        Object.keys(scores).forEach(k => n[k] = MAX[k] ? Math.round(scores[k] / MAX[k] * 100) : 0);
+        return n;
+        }
+
+        function matchResult() {
+        const n = normalize();
+        const { burn, control, escape, loyalty } = n;
+
+        if (burn >= 60 && loyalty >= 55 && control >= 45) return "zhuge";
+        if (burn >= 55 && loyalty >= 55 && control < 45) return "zeng";
+        if (escape >= 55 && burn >= 40) return "tao";
+        if (control >= 60 && burn >= 40) return "caocao";
+        if (control >= 60 && loyalty >= 40) return "wu";
+        if (control >= 55 && escape < 40 && burn < 50) return "sima";
+        if (loyalty >= 55 && control < 40 && escape < 40) return "liubei";
+        if (escape >= 55 && control >= 45) return "zhangliang";
+        if (loyalty >= 50 && control >= 50 && burn < 50) return "xiaohe";
+        if (burn >= 55 && escape >= 45 && control < 45) return "liyu";
+        if (control >= 50 && escape >= 40 && loyalty < 40) return "anlushan";
+        if (escape >= 50 && control < 40 && loyalty < 40) return "liubang";
+        if (burn >= 50 && control >= 40 && escape < 35) return "xiangyu";
+        if (control >= 45 && loyalty < 40) return "yang";
+        if (burn >= 45 && escape >= 35 && loyalty >= 35) return "da";
+
+        const top = Object.keys(n).sort((a,b) => n[b]-n[a])[0];
+        if (top === "escape") return "tao";
+        if (top === "control") return "caocao";
+        if (top === "loyalty") return "liubei";
+        return "zeng";
+        }
+
+        function showResult() {
+        document.getElementById("quizScreen").classList.add("hidden");
+        const key = matchResult();
+        lastResultKey = key;
+        const r = RESULTS[key];
+
+        document.getElementById("resultTag").textContent = "历史打工人 · " + r.tag;
+        document.getElementById("resultTitle").textContent = r.name;
+        document.getElementById("resultQuote").textContent = r.quote;
+
+        const sBox = document.getElementById("symptomsBox");
+        sBox.innerHTML = "";
+        r.symptoms.forEach(s => {
+        const d = document.createElement("div");
+        d.className = "symptom";
+        d.textContent = s;
+        sBox.appendChild(d);
+        });
+
+        document.getElementById("resultDesc").textContent = r.desc;
+        document.getElementById("pairText").textContent = r.pair;
+        document.getElementById("resultScreen").classList.remove("hidden");
+        }
+
+        function copyResult() {
+        const r = RESULTS[lastResultKey];
+        const text = `我是「${r.name}」——${r.tag}。\n${r.quote}\n职场症状：${r.symptoms.join(" / ")}\n你也来测测你是哪种历史打工人？`;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => alert("已复制，去粘贴吧。"));
+        } else {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); alert("已复制，去粘贴吧。"); }
+        catch(e) { alert("复制失败，请手动长按选择。"); }
+        document.body.removeChild(ta);
+        }
+        }
+
+        function restart() {
+        document.getElementById("resultScreen").classList.add("hidden");
+        document.getElementById("startScreen").classList.remove("hidden");
+        }
+    </script>
+</body>
+</html>
